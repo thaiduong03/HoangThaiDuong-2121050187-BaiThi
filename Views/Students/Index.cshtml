@@ -1,0 +1,55 @@
+@model IReadOnlyList<StudentLanguageRecord>
+
+@{
+    ViewData["Title"] = "Chuẩn đầu ra ngoại ngữ";
+}
+
+<section class="page-heading d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+        <span class="eyebrow">TRƯỜNG ĐẠI HỌC MỎ - ĐỊA CHẤT</span>
+        <h1 class="display-6 fw-bold mb-1">Chuẩn đầu ra ngoại ngữ</h1>
+        <p class="text-secondary mb-0">Theo dõi kết quả và điều kiện đạt chuẩn của sinh viên.</p>
+    </div>
+    <button type="button" class="btn btn-primary btn-lg" data-modal-url="@Url.Action("Create")" data-modal-title="Thêm hồ sơ sinh viên">
+        <span aria-hidden="true">＋</span> Thêm sinh viên
+    </button>
+</section>
+
+<div id="feedback" aria-live="polite"></div>
+<section class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+        <div>
+            <h2 class="h5 mb-0">Danh sách sinh viên</h2>
+            <span class="text-secondary small">Hồ sơ: <span id="recordCount">@Model.Count</span></span>
+        </div>
+        <div class="input-group search-box">
+            <span class="input-group-text bg-white border-end-0" aria-hidden="true">⌕</span>
+            <input id="studentSearch" class="form-control border-start-0" type="search" placeholder="Tìm mã, họ tên, lớp, ngành..." aria-label="Tìm kiếm sinh viên" />
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Mã sinh viên</th>
+                    <th>Họ và tên</th>
+                    <th>Lớp / Khóa</th>
+                    <th>Ngành</th>
+                    <th>Ngoại ngữ / Chứng chỉ</th>
+                    <th class="text-end">Điểm / Chuẩn</th>
+                    <th>Kết quả</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="studentRows" data-url="@Url.Action("Index")">
+                <partial name="_StudentRows" model="Model" />
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<partial name="_CrudModal" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

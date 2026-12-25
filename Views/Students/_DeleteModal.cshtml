@@ -1,0 +1,11 @@
+@model StudentLanguageRecord
+
+<form asp-controller="Students" asp-action="Delete" asp-route-id="@Model.Id" method="post" class="ajax-form">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <p>Bạn có chắc muốn xóa hồ sơ của <strong>@Model.FullName</strong> (<span class="student-code">@Model.StudentCode</span>)?</p>
+    <p class="text-secondary small mb-4">Thao tác này không thể hoàn tác.</p>
+    <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" class="btn btn-danger">Xóa hồ sơ</button>
+    </div>
+</form>

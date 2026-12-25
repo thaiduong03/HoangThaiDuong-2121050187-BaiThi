@@ -1,0 +1,76 @@
+@model StudentLanguageRecord
+@{
+    var action = (string)ViewData["FormAction"]!;
+    var isEdit = action == "Edit";
+}
+
+<form asp-controller="Students" asp-action="@action" asp-route-id="@(isEdit ? Model.Id : (int?)null)" method="post" class="ajax-form">
+    @if (isEdit)
+    {
+        <input asp-for="Id" type="hidden" />
+    }
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="StudentCode" class="form-label"></label>
+            <input asp-for="StudentCode" class="form-control" inputmode="numeric" maxlength="10" placeholder="Ví dụ: 2121050187" />
+            <span asp-validation-for="StudentCode" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="FullName" class="form-label"></label>
+            <input asp-for="FullName" class="form-control" autocomplete="name" />
+            <span asp-validation-for="FullName" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="ClassName" class="form-label"></label>
+            <input asp-for="ClassName" class="form-control" placeholder="Ví dụ: DCCTCT66_1" />
+            <span asp-validation-for="ClassName" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="CourseName" class="form-label"></label>
+            <input asp-for="CourseName" class="form-control" placeholder="Ví dụ: K66" />
+            <span asp-validation-for="CourseName" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Major" class="form-label"></label>
+            <input asp-for="Major" class="form-control" placeholder="Ví dụ: Công nghệ thông tin" />
+            <span asp-validation-for="Major" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="ForeignLanguage" class="form-label"></label>
+            <select asp-for="ForeignLanguage" class="form-select">
+                <option>Tiếng Anh</option>
+                <option>Tiếng Trung</option>
+                <option>Tiếng Nhật</option>
+                <option>Tiếng Hàn</option>
+                <option>Tiếng Pháp</option>
+                <option>Khác</option>
+            </select>
+            <span asp-validation-for="ForeignLanguage" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="CertificateType" class="form-label"></label>
+            <input asp-for="CertificateType" class="form-control" placeholder="Ví dụ: TOEIC, IELTS, VSTEP..." />
+            <span asp-validation-for="CertificateType" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Score" class="form-label"></label>
+            <input asp-for="Score" class="form-control" type="number" min="0" max="1000" step="0.01" />
+            <span asp-validation-for="Score" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="RequiredScore" class="form-label"></label>
+            <input asp-for="RequiredScore" class="form-control" type="number" min="0" max="1000" step="0.01" />
+            <span asp-validation-for="RequiredScore" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="ExamDate" class="form-label"></label>
+            <input asp-for="ExamDate" class="form-control" type="date" />
+            <span asp-validation-for="ExamDate" class="text-danger small"></span>
+        </div>
+    </div>
+    <div class="d-flex justify-content-end gap-2 mt-4">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" class="btn btn-primary">@(isEdit ? "Lưu thay đổi" : "Thêm hồ sơ")</button>
+    </div>
+</form>

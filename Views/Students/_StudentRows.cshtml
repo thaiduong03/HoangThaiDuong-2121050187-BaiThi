@@ -1,0 +1,49 @@
+@model IEnumerable<StudentLanguageRecord>
+
+@if (!Model.Any())
+{
+    <tr>
+        <td colspan="8" class="empty-state text-center py-5">
+            <div class="fs-1 mb-2" aria-hidden="true">◎</div>
+            <div class="fw-semibold">Chưa có hồ sơ sinh viên</div>
+            <div class="small">Thêm hồ sơ để bắt đầu theo dõi chuẩn đầu ra ngoại ngữ.</div>
+        </td>
+    </tr>
+}
+else
+{
+    foreach (var record in Model)
+    {
+        <tr data-search="@($"{record.StudentCode} {record.FullName} {record.ClassName} {record.CourseName} {record.Major} {record.ForeignLanguage} {record.CertificateType}")">
+            <td><span class="student-code">@record.StudentCode</span></td>
+            <td class="fw-semibold">@record.FullName</td>
+            <td>
+                <div>@record.ClassName</div>
+                <div class="small text-secondary">@record.CourseName</div>
+            </td>
+            <td>@record.Major</td>
+            <td>
+                <div>@record.ForeignLanguage</div>
+                <div class="small text-secondary">@record.CertificateType</div>
+            </td>
+            <td class="text-end text-nowrap">
+                <span class="fw-semibold">@record.Score.ToString("0.##")</span>
+                <span class="text-secondary">/ @record.RequiredScore.ToString("0.##")</span>
+            </td>
+            <td>
+                @if (record.HasMetStandard)
+                {
+                    <span class="badge rounded-pill text-bg-success">Đạt</span>
+                }
+                else
+                {
+                    <span class="badge rounded-pill text-bg-warning">Chưa đạt</span>
+                }
+            </td>
+            <td class="text-end text-nowrap">
+                <button type="button" class="btn btn-sm btn-light border" data-modal-url="@Url.Action("Edit", new { id = record.Id })" data-modal-title="Cập nhật hồ sơ" aria-label="Sửa @record.FullName">Sửa</button>
+                <button type="button" class="btn btn-sm btn-outline-danger" data-modal-url="@Url.Action("Delete", new { id = record.Id })" data-modal-title="Xóa hồ sơ" aria-label="Xóa @record.FullName">Xóa</button>
+            </td>
+        </tr>
+    }
+}

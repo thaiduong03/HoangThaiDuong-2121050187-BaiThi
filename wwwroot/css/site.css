@@ -1,0 +1,175 @@
+html {
+  font-size: 15px;
+  background: #f5f7fb;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #f5f7fb;
+  color: #17233c;
+}
+
+.app-navbar {
+  background: #102a56;
+  box-shadow: 0 5px 20px rgb(16 42 86 / 12%);
+}
+
+.app-container {
+  width: min(100% - 2rem, 1600px);
+  margin-inline: auto;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 10%);
+  font-size: 1.25rem;
+}
+
+.brand-caption,
+.eyebrow {
+  color: #8394b2;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.navbar-brand .brand-caption {
+  color: #c3cee0;
+  letter-spacing: .1em;
+}
+
+.app-container main {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.page-heading {
+  min-height: 150px;
+}
+
+.page-heading h1 {
+  margin-top: .45rem;
+  color: #132849;
+}
+
+.btn-primary {
+  border-color: #2355a0;
+  background: #2355a0;
+}
+
+.btn-primary:hover {
+  border-color: #193f7c;
+  background: #193f7c;
+}
+
+.card {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.search-box {
+  width: min(100%, 360px);
+}
+
+.table {
+  --bs-table-bg: #fff;
+  font-size: .91rem;
+}
+
+.table thead th {
+  padding: .9rem .8rem;
+  background: #f7f9fc;
+  color: #65728a;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: .9rem .8rem;
+}
+
+.student-code {
+  color: #1d4d8f;
+  font-family: Consolas, monospace;
+  font-weight: 700;
+}
+
+.empty-state {
+  color: #7d899d;
+}
+
+.app-footer {
+  padding: 1.25rem 0;
+  border-top: 1px solid #e4e9f1;
+  background: #fff;
+  font-size: .85rem;
+}
+
+.form-label {
+  color: #33425c;
+  font-size: .87rem;
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  min-height: 42px;
+  border-color: #dce3ed;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #7395c8;
+  box-shadow: 0 0 0 .2rem rgb(35 85 160 / 12%);
+}
+
+.field-validation-error {
+  display: block;
+  margin-top: .25rem;
+}
+
+.validation-summary-valid {
+  display: none;
+}
+
+.modal-content {
+  border-radius: 16px;
+}
+
+@media (max-width: 767.98px) {
+  .app-container {
+    width: min(100% - 1.25rem, 1600px);
+  }
+
+  .app-container main {
+    padding-top: 1.5rem;
+  }
+
+  .page-heading {
+    min-height: 0;
+  }
+
+  .page-heading h1 {
+    font-size: 1.8rem;
+  }
+}
